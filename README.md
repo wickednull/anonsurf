@@ -5,7 +5,7 @@
 
 
 [![Kali Linux](https://img.shields.io/badge/Kali-Rolling-57721B?logo=linux&logoColor=white)](https://www.kali.org/)
-[![Version](https://img.shields.io/badge/version-6.0.1%2Bparrot2--0kali8-blue)](https://github.com/wickednull/anonsurf/releases)
+[![Version](https://img.shields.io/badge/version-6.0.1%2Bparrot2--0kali9-blue)](https://github.com/wickednull/anonsurf/releases)
 [![Architecture](https://img.shields.io/badge/architecture-amd64%20%7C%20arm64-lightgrey)](https://github.com/wickednull/anonsurf/releases)
 [![Raspberry Pi 5](https://img.shields.io/badge/tested-Raspberry%20Pi%205%20arm64-C51A4A?logo=raspberrypi&logoColor=white)](https://www.kali.org/docs/arm/raspberry-pi/)
 [![License](https://img.shields.io/badge/license-GPL--3.0%2B-green)](LICENSE)
@@ -50,6 +50,9 @@ proxying, with a kill-switch, transactional rollback, and boot recovery after a 
   your clearnet connection intact.
 - **Unprivileged GUI** — the Qt 6/QML interface talks to systemd over D-Bus with
   polkit, rather than running as root.
+- **Tray indicator at login** — the GUI starts in tray-only mode, so the panel
+  shows whether AnonSurf is active after boot without opening the window.
+  Closing the window keeps it in the tray; routing is unaffected.
 - **Clean packaging** — Debian `3.0 (quilt)` source, clean binary and source
   lintian, verified `dpkg-source -x` rebuild.
 
@@ -130,6 +133,10 @@ anonsurf boot disable         # disable startup integration
 Launch the desktop interface with `anonsurf-gui`, or open **AnonSurf** from the
 Kali application menu. While active, `anonsurf status` reports DNS mode `tor`.
 
+At login the GUI starts in tray-only mode (`anonsurf-gui --tray`) so the panel
+shows the current state. Click the tray icon to open the window. If your panel
+hides new icons, pin AnonSurf in the system tray settings.
+
 ---
 
 ## What the packages contain
@@ -167,7 +174,7 @@ only need to run the build on the architecture you are targeting.
 sudo apt install -y debhelper cmake g++ golang-go bash-completion \
   qt6-base-dev qt6-declarative-dev qml6-module-qtquick-shapes
 
-dpkg-source -x dist/anonsurf_6.0.1+parrot2-0kali8.dsc
+dpkg-source -x dist/anonsurf_6.0.1+parrot2-0kali9.dsc
 cd anonsurf-6.0.1+parrot2
 dpkg-buildpackage -us -uc -b
 ```
@@ -182,7 +189,7 @@ sudo apt update
 sudo apt install -y debhelper cmake g++ golang-go bash-completion \
   qt6-base-dev qt6-declarative-dev qml6-module-qtquick-shapes
 
-dpkg-source -x dist/anonsurf_6.0.1+parrot2-0kali8.dsc
+dpkg-source -x dist/anonsurf_6.0.1+parrot2-0kali9.dsc
 cd anonsurf-6.0.1+parrot2
 dpkg-buildpackage -us -uc -b
 ```
@@ -228,10 +235,15 @@ now checks `circuit-status` over the control port and restarts Tor if no
 general-purpose circuit is built. You may see `Waiting for Tor circuits` or
 `Tor circuits not ready, restarting Tor` before success.
 
-**The GUI opens by itself at login.** That is KDE session restore, not
+**The GUI window opens by itself at login.** That is KDE session restore, not
 AnonSurf starting at boot. The GUI now opts out of session restore; if an old
 session still restores it, close the window once before logging out, or clear
 it in **System Settings → Session and Startup**.
+
+**A tray icon appears at login but the window does not.** That is intentional.
+`anonsurf-gui --tray` starts in the background so you can see whether AnonSurf
+is active after boot. Click the icon to open the window; pin it in the panel's
+system tray settings if it is hidden under the chevron.
 
 **Browser says `DNS_PROBE_POSSIBLE` while AnonSurf is active.** Disable Secure
 DNS / DNS-over-HTTPS in Chrome or Brave (`chrome://settings/security` or

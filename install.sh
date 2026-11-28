@@ -15,7 +15,7 @@ Build them natively on this machine instead:
   sudo apt update
   sudo apt install -y debhelper cmake g++ golang-go bash-completion \
     qt6-base-dev qt6-declarative-dev qml6-module-qtquick-shapes
-  dpkg-source -x dist/anonsurf_6.0.1+parrot2-0kali8.dsc
+  dpkg-source -x dist/anonsurf_6.0.1+parrot2-0kali9.dsc
   cd anonsurf-6.0.1+parrot2
   dpkg-buildpackage -us -uc -b
 

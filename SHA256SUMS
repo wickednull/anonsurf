@@ -1,7 +1,7 @@
-a38c6517da16d44410dd1c3b4f4d7a7a30fdaec5512ee80e4577d2e19d94504e  dist/anonsurf_6.0.1+parrot2-0kali8_amd64.deb
-2d9b106ea52e5102f236612f2dee340fc8237b6e4e280a3e634ee1131db43d1f  dist/anonsurf_6.0.1+parrot2-0kali8.debian.tar.xz
-abc18423b8d6d32445daec8b466aa2fd756dc434725a555a4433c267cf66d6e3  dist/anonsurf_6.0.1+parrot2-0kali8.dsc
+9b8b1f69e47f02f42b9b4e69994c9dadf4130e19109bae970c8ac0568eb749b7  dist/anonsurf_6.0.1+parrot2-0kali9_amd64.deb
+cae6c0bab232f2665c37b9dca0171a7b5b7d3f560b816f0d7be5953d98210fc3  dist/anonsurf_6.0.1+parrot2-0kali9.debian.tar.xz
+4c8fa0b273770623b21426266056cfbb2b80c4b5a16de0f75e84acfc37d053c5  dist/anonsurf_6.0.1+parrot2-0kali9.dsc
 4d8a787703792dddb0541f26806d31b140677da08a69f68e9601d99fc767e41f  dist/anonsurf_6.0.1+parrot2.orig.tar.gz
-626188f35377e7bb6d0d516cea397e8843f1ecc002574905dbe82f100506fb9e  dist/anonsurf-cli_6.0.1+parrot2-0kali8_amd64.deb
-2ca9a88bae7038c74aed3e67b6a7c187a3202be5d84588f3ec4a6795329efca5  dist/anonsurf-gtk_6.0.1+parrot2-0kali8_all.deb
-f540948381ef75b06882e1e5d68d9f5059fad2841761d15929c52151282d13aa  dist/anonsurf-gui_6.0.1+parrot2-0kali8_amd64.deb
+a9f11f04149994e7fcb439536b97e441f7b3b74f15aa886b37e8f5dc02745c56  dist/anonsurf-cli_6.0.1+parrot2-0kali9_amd64.deb
+e76eb8d343659c408378a486c58c3b690a3f7c2383532f3112be7b98500566ca  dist/anonsurf-gtk_6.0.1+parrot2-0kali9_all.deb
+a443eeceb2bd16518d2881fab4bf145109196e20a5d6b6cd3bc60ab55c9669e1  dist/anonsurf-gui_6.0.1+parrot2-0kali9_amd64.deb
