@@ -6,10 +6,11 @@
 
 [![Kali Linux](https://img.shields.io/badge/Kali-Rolling-57721B?logo=linux&logoColor=white)](https://www.kali.org/)
 [![Version](https://img.shields.io/badge/version-6.0.1%2Bparrot2--0kali8-blue)](https://github.com/wickednull/anonsurf/releases)
-[![Architecture](https://img.shields.io/badge/architecture-amd64-lightgrey)](https://github.com/wickednull/anonsurf/releases)
+[![Architecture](https://img.shields.io/badge/architecture-amd64%20%7C%20arm64-lightgrey)](https://github.com/wickednull/anonsurf/releases)
+[![Raspberry Pi 5](https://img.shields.io/badge/tested-Raspberry%20Pi%205%20arm64-C51A4A?logo=raspberrypi&logoColor=white)](https://www.kali.org/docs/arm/raspberry-pi/)
 [![License](https://img.shields.io/badge/license-GPL--3.0%2B-green)](LICENSE)
 [![Lintian](https://img.shields.io/badge/lintian-clean-brightgreen)](https://github.com/wickednull/anonsurf/releases)
-[![Tests](https://img.shields.io/badge/tests-Kali%20VM%20%2B%20host-brightgreen)](https://github.com/wickednull/anonsurf)
+[![Tests](https://img.shields.io/badge/tests-Kali%20VM%20%2B%20host%20%2B%20Pi%205-brightgreen)](https://github.com/wickednull/anonsurf)
 [![Stars](https://img.shields.io/github/stars/wickednull/anonsurf.svg?style=social)](https://github.com/wickednull/anonsurf/stargazers)
 [![Contributors](https://img.shields.io/github/contributors/wickednull/anonsurf.svg)](https://github.com/wickednull/anonsurf/graphs/contributors)
 
@@ -54,12 +55,34 @@ proxying, with a kill-switch, transactional rollback, and boot recovery after a 
 
 ---
 
+## Supported architectures
+
+| Platform | Prebuilt `.deb` in `dist/` | Build from source |
+|---|---|---|
+| `amd64` (x86_64 PC / VM) | **Yes** | Yes |
+| `arm64` (aarch64, Raspberry Pi 5) | No | **Yes — tested** |
+| Other Kali/Debian ports | No | Yes, if Go and Qt 6 are available |
+
+The prebuilt packages are `amd64` only. On ARM or any other architecture, build
+the packages natively on that machine from the source package in `dist/`.
+
+Tested on Kali Rolling `amd64` and Kali Rolling `arm64` on a Raspberry Pi 5
+(built from source on the Pi).
+
+The daemon and CLI only need Go and systemd; the Qt 6 development packages are
+only required for the GUI. Headless or container builds can skip the Qt
+dependencies and the `anonsurf-gui` package.
+
+---
+
 ## Requirements
 
 - Kali Linux **Rolling**, updated to current `kali-rolling` packages.
-- `amd64` architecture.
-- Qt **6.11.2+** for the GUI. The frozen `kali-last-snapshot` cloud image ships
-  Qt 6.10.2 and cannot run the GUI; run `apt update && apt full-upgrade` first.
+- `amd64` for the prebuilt packages, or any Kali architecture supported by Go
+  and Qt 6 for a source build (`arm64` is tested on a Raspberry Pi 5).
+- Qt **6.11.2+** for the prebuilt GUI. The frozen `kali-last-snapshot` cloud
+  image ships Qt 6.10.2 and cannot run it; run `apt update && apt full-upgrade`
+  first, or build against the Qt 6 available in your image.
 - Root via `sudo` for installation and lifecycle changes.
 
 The installer pulls in `tor`, `nyx`, `iptables`, `network-manager`, `procps`,
@@ -67,7 +90,7 @@ The installer pulls in `tor`, `nyx`, `iptables`, `network-manager`, `procps`,
 
 ---
 
-## Quick install
+## Quick install (amd64)
 
 ```bash
 git clone https://github.com/wickednull/anonsurf.git
@@ -76,9 +99,10 @@ cd anonsurf
 ```
 
 The script verifies `SHA256SUMS`, then installs all four `.deb` packages from
-`dist/` with `apt`.
+`dist/` with `apt`. It refuses to run on non-`amd64` systems and points you at
+the source-build steps instead.
 
-### Manual install
+### Manual install (amd64)
 
 ```bash
 cd anonsurf
@@ -134,6 +158,11 @@ Every binary and source artifact in `dist/` is listed in `SHA256SUMS`.
 
 ## Build from source
 
+The same source package builds on `amd64`, `arm64`, and other Kali ports. You
+only need to run the build on the architecture you are targeting.
+
+### amd64 (x86_64)
+
 ```bash
 sudo apt install -y debhelper cmake g++ golang-go bash-completion \
   qt6-base-dev qt6-declarative-dev qml6-module-qtquick-shapes
@@ -142,6 +171,36 @@ dpkg-source -x dist/anonsurf_6.0.1+parrot2-0kali8.dsc
 cd anonsurf-6.0.1+parrot2
 dpkg-buildpackage -us -uc -b
 ```
+
+### arm64 — Raspberry Pi 5 and other ARM Kali builds
+
+This is the tested path for Kali on a Raspberry Pi 5. Build natively on the Pi
+(or inside an arm64 Kali VM/container):
+
+```bash
+sudo apt update
+sudo apt install -y debhelper cmake g++ golang-go bash-completion \
+  qt6-base-dev qt6-declarative-dev qml6-module-qtquick-shapes
+
+dpkg-source -x dist/anonsurf_6.0.1+parrot2-0kali8.dsc
+cd anonsurf-6.0.1+parrot2
+dpkg-buildpackage -us -uc -b
+```
+
+The packages are written to the parent directory with `_arm64.deb` names:
+
+```bash
+sudo apt install -y \
+  ../anonsurf_*_arm64.deb \
+  ../anonsurf-cli_*_arm64.deb \
+  ../anonsurf-gui_*_arm64.deb \
+  ../anonsurf-gtk_*_all.deb
+```
+
+On a Raspberry Pi 5 the full build (Go daemon + Qt GUI) takes a few minutes;
+the resulting packages behave the same as the amd64 release. Cross-compiling
+from amd64 with `dpkg-buildpackage -a arm64` also works, but needs the arm64
+cross toolchain and Qt 6 cross packages, so a native build is simpler.
 
 `dpkg-buildpackage -S -us -uc` rebuilds the source package instead.
 
